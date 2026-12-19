@@ -1,0 +1,15 @@
+# Dependências e builds
+node_modules/
+dist/
+vendor/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Sistema operacional / IDE
+.DS_Store
+.idea/
+.vscode/
+*.log
