@@ -42,18 +42,18 @@ describe("MovieDetails", () => {
     const title = await screen.findByText("Mocked Movie");
     expect(title).toBeInTheDocument();
 
-    const year = screen.getByText("Ano:", { selector: "strong" }).parentElement;
-    expect(year).toHaveTextContent("Ano: 2023-01-01");
+    const year = screen.getByText("Ano", { selector: "strong" }).parentElement;
+    expect(year).toHaveTextContent("Ano2023-01-01");
 
-    const genre = screen.getByText("Gênero:", {
+    const genre = screen.getByText("Gênero", {
       selector: "strong",
     }).parentElement;
-    expect(genre).toHaveTextContent("Gênero: Action");
+    expect(genre).toHaveTextContent("GêneroAction");
 
-    const synopsis = screen.getByText("Sinopse:", {
+    const synopsis = screen.getByText("Sinopse", {
       selector: "strong",
     }).parentElement;
-    expect(synopsis).toHaveTextContent("Sinopse: Sinopse mockada");
+    expect(synopsis).toHaveTextContent("SinopseSinopse mockada");
   });
 
   it("exibe Loading enquanto carrega", async () => {
