@@ -1,5 +1,3 @@
-# version: '3.8'
-
 services:
   app:
     build:
@@ -11,6 +9,8 @@ services:
     working_dir: /var/www
     volumes:
       - ./backend/src:/var/www
+    # Instala as dependências do Composer (vendor/ fica no volume montado) antes de subir o servidor
+    command: sh -c "composer install --no-interaction && php artisan serve --host=0.0.0.0 --port=8000"
     ports:
       - "8000:8000"
     depends_on:
@@ -42,6 +42,8 @@ services:
       - app
     volumes:
       - ./frontend:/app
+      # Mantém o node_modules instalado na imagem, sem ser sobrescrito pelo volume do código
+      - /app/node_modules
     working_dir: /app
     environment:
       - NODE_ENV=development
